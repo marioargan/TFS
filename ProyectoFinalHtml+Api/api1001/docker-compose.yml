@@ -1,0 +1,36 @@
+
+
+services:
+  # --- SERVICIO DE BASE DE DATOS ---
+  db:
+    image: postgres:15
+    container_name: db_container
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypass
+      POSTGRES_DB: mydb
+    ports:
+      - "5441:5432" # Accesible desde fuera en el 5440
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Aquí cargamos tu SQL inicial
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  # --- SERVICIO DE API (JAVA) ---
+  api:
+    build: . # Construye usando el Dockerfile de la carpeta actual
+    container_name: api_container
+    ports:
+      - "8080:8080"
+    depends_on:
+      - db # Espera a que la BD arranque antes de iniciar la API
+    environment:
+      # Sobrescribimos la configuración de application.properties
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/mydb
+      SPRING_DATASOURCE_USERNAME: myuser
+      SPRING_DATASOURCE_PASSWORD: mypass
+      # Importante: Como Hibernate crea tablas, valida que no choque con tu SQL
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+volumes:
+  pgdata:

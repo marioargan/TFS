@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DTE Project - Gestión de Tareas</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div id="login-screen" class="screen">
+      <div class="login-card">
+        <div class="logo-area">
+          <div class="logo-box">DTE</div>
+          <h2>Iniciar Sesión</h2>
+          <p>DTE Project - Gestión de Proyectos</p>
+        </div>
+        <form id="login-form">
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input
+              type="email"
+              id="login-email"
+              placeholder="ejemplo@correo.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input
+              type="password"
+              id="login-pass"
+              placeholder="Tu contraseña"
+              required
+            />
+          </div>
+          <button type="submit" class="btn-primary">Iniciar Sesión</button>
+
+          <p class="text-center" style="margin-top: 15px">
+            <small
+              >¿No tienes cuenta?
+              <a
+                href="#"
+                id="btn-open-register"
+                style="color: var(--primary); font-weight: bold"
+                >Regístrate aquí</a
+              ></small
+            >
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <div id="dashboard-screen" class="screen hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="logo-small">DTE</div>
+          <span>Project</span>
+        </div>
+        <nav>
+          <a href="#" class="active"
+            ><i class="fas fa-columns"></i> Dashboard</a
+          >
+          <a href="#"><i class="fas fa-users"></i> Equipos</a>
+          <a href="#"><i class="fas fa-cog"></i> Ajustes</a>
+        </nav>
+        <div class="logout">
+          <a href="#" id="btn-logout"
+            ><i class="fas fa-sign-out-alt"></i> Salir</a
+          >
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="top-bar">
+          <h1>Dashboard</h1>
+          <div class="user-info">
+            <span id="user-name-display">Usuario</span>
+            <div class="avatar">U</div>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="card stat-card border-blue">
+            <i class="fas fa-clipboard-list"></i>
+            <h3 id="stat-total">0</h3>
+            <p>Total Tareas</p>
+          </div>
+          <div class="card stat-card border-orange">
+            <i class="fas fa-clock"></i>
+            <h3 id="stat-pending">0</h3>
+            <p>Pendientes</p>
+          </div>
+          <div class="card stat-card border-green">
+            <i class="fas fa-check-circle"></i>
+            <h3 id="stat-completed">0</h3>
+            <p>Completadas</p>
+          </div>
+        </div>
+
+        <div class="kanban-header">
+          <h2>Tablero Kanban</h2>
+          <button class="btn-primary" id="btn-open-modal">+ Nueva Tarea</button>
+        </div>
+
+        <div class="kanban-board">
+          <div class="kanban-column">
+            <div class="column-header header-pending">
+              <span><i class="far fa-circle"></i> Pendiente / En Proceso</span>
+              <span class="count" id="count-pending">0</span>
+            </div>
+            <div class="task-list" id="pending-tasks"></div>
+          </div>
+
+          <div class="kanban-column">
+            <div class="column-header header-completed">
+              <span><i class="fas fa-check-circle"></i> Completado</span>
+              <span class="count" id="count-completed">0</span>
+            </div>
+            <div class="task-list" id="completed-tasks"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <div id="task-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Nueva Tarea</h3>
+          <span class="close-modal task-close">&times;</span>
+        </div>
+        <form id="task-form">
+          <input type="hidden" id="task-id" />
+          <div class="form-group">
+            <label>Título</label>
+            <input
+              type="text"
+              id="task-title"
+              required
+              placeholder="Ej: Implementar Login"
+            />
+          </div>
+          <div class="form-group">
+            <label>Descripción</label>
+            <textarea
+              id="task-desc"
+              rows="3"
+              placeholder="Detalles de la tarea..."
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>Estado</label>
+            <select id="task-status">
+              <option value="false">Pendiente</option>
+              <option value="true">Completado</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary task-close">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="register-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Crear Nueva Cuenta</h3>
+          <span class="close-modal register-close">&times;</span>
+        </div>
+        <form id="register-form">
+          <div class="form-group">
+            <label>Nombre Completo</label>
+            <input
+              type="text"
+              id="reg-name"
+              required
+              placeholder="Ej: Laura García"
+            />
+          </div>
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <input
+              type="email"
+              id="reg-email"
+              required
+              placeholder="laura@ejemplo.com"
+            />
+          </div>
+          <div class="form-group">
+            <label>Contraseña</label>
+            <input
+              type="password"
+              id="reg-pass"
+              required
+              placeholder="Crea una contraseña"
+            />
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary register-close">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Registrarse</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
